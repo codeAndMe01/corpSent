@@ -1,9 +1,8 @@
 node_modules/
-.env
-.env.*
-!.env.example
-*.log
+build/
+dist/
+coverage/
 .DS_Store
-Thumbs.db
-OPEN-WEBSITE.url
-dist/asset-check.html
+*.log
+.env*
+!.env.example
