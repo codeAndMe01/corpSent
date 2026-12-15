@@ -190,7 +190,7 @@ function cta() {
     <div class="orb" aria-hidden="true"></div>
     <h2>Ready to build with<br>Sentcorp Technology?</h2>
     <p>Call us on <a href="tel:+918957717540">${company.phones[0]}</a> / <a href="tel:+916394633848">${company.phones[1]}</a> or email <a href="mailto:${company.email}">${company.email}</a>.</p>
-    <a class="pill" href="#/contact">LET’S TALK ABOUT YOUR PROJECT</a>
+    <a class="pill" href="#/contact">Let’s talk about your project</a>
   </section>`;
 }
 
@@ -312,13 +312,23 @@ function home() {
   const rightServices = cardServices.slice(5, 10);
 
   return `<section class="hero">
-    <img class="hero-art" src="/assets/home-hero-hand.png" alt="An illuminated hand holding a glowing sphere">
-    <h1>Software, web &amp; digital growth<br>engineered for your business.</h1>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Sentcorp Technology · Lucknow · Since ${company.founded}</span>
+        <h1>Software, web &amp; digital growth engineered for your business.</h1>
+        <p class="hero-lede">Custom software, cloud infrastructure and digital marketing from one connected team, so your business launches faster and grows without juggling vendors.</p>
+        <div class="hero-cta">
+          <a class="pill solid" href="#/planner">Plan your project</a>
+          <a class="pill" href="#/services/software">Explore services</a>
+        </div>
+      </div>
+      <img class="hero-art" src="/assets/home-hero-hand.avif" width="1824" height="930" fetchpriority="high" alt="An illuminated hand holding a glowing sphere">
+    </div>
     <div class="teams">
       ${Object.entries(services)
         .map(
           ([k, s]) => `<a class="team" href="#/services/${k}">
-            <img src="/assets/hero-link-ico${s.icon}.png" alt="">
+            <img src="/assets/hero-link-ico${s.icon}.avif" alt="">
             <div class="team-body">
               <div class="team-title-row">
                 <strong>${s.name}</strong>
@@ -342,7 +352,7 @@ function home() {
         <h2>One connected partner from <em>first line of code</em> to lasting growth.</h2>
         <p class="about-copy">We bring custom software development, cloud infrastructure and digital marketing together under one roof—helping businesses launch faster, streamline daily operations and grow online without juggling disconnected vendors.</p>
         <div class="about-actions">
-          <a class="pill" href="#/studio">ABOUT SENTCORP</a>
+          <a class="pill" href="#/studio">About Sentcorp</a>
           <span class="about-sig">Internet <span class="brand-inf" aria-hidden="true">∞</span> Sentcorp</span>
         </div>
       </div>
@@ -374,7 +384,7 @@ function home() {
         <article class="service-card">
           <div class="service-head">
             <h3>Software &amp; Core Systems</h3>
-            <img src="/assets/hero-link-ico2.png" alt="">
+            <img src="/assets/hero-link-ico2.avif" alt="">
           </div>
           ${leftServices
             .map(
@@ -388,7 +398,7 @@ function home() {
         <article class="service-card">
           <div class="service-head">
             <h3>Commerce, Cloud &amp; Growth</h3>
-            <img src="/assets/hero-link-ico1.png" alt="">
+            <img src="/assets/hero-link-ico1.avif" alt="">
           </div>
           ${rightServices
             .map(
@@ -409,7 +419,7 @@ function home() {
         <span class="eyebrow">An exploration of possibilities</span>
         <h2>Designed to stand out.</h2>
       </div>
-      <a class="pill" href="#/projects">EXPLORE CONCEPTS</a>
+      <a class="pill" href="#/projects">Explore concepts</a>
     </div>
     <p>Illustrative project concepts — ready to be replaced with your commissioned client showcases.</p>
     <div class="projects">${works.map(card).join('')}</div>
@@ -423,7 +433,7 @@ function home() {
         ${reasons
           .map(
             r => `<article>
-              <img loading="lazy" src="/assets/service-${r[0]}-new.png" alt="">
+              <img loading="lazy" src="/assets/service-${r[0]}-new.avif" alt="">
               <h3>${r[1]}</h3>
               <p>${r[2]}</p>
             </article>`
@@ -456,7 +466,7 @@ function home() {
           <span class="eyebrow">Industries &amp; Process</span>
           <h2>Tailored across industries.<br>Clear from day one.</h2>
         </div>
-        <a class="pill" href="#/planner">START PROJECT PLANNER</a>
+        <a class="pill solid" href="#/planner">Start project planner</a>
       </div>
       <div class="sector-grid">
         ${sectorList
@@ -475,7 +485,7 @@ function home() {
         ${processSteps
           .map(
             ps => `<article class="process-card">
-              <small>STEP ${ps.step}</small>
+              <small>Step ${ps.step}</small>
               <h3>${ps.title}</h3>
               <p>${ps.desc}</p>
             </article>`
@@ -494,13 +504,13 @@ function home() {
         <span class="eyebrow">Related Insights</span>
         <h2>Ideas &amp; practical guides.</h2>
       </div>
-      <a class="pill" href="#/insights">ALL INSIGHTS</a>
+      <a class="pill" href="#/insights">All insights</a>
     </div>
     <div class="articles-grid">
       ${articles
         .map(
           a => `<a class="article-card" href="#/insights/${a[0]}">
-            <small>${a[0]}</small>
+            <small>${a[0][0].toUpperCase()+a[0].slice(1)}</small>
             <h3>${a[1]}</h3>
             <p>${a[2]}</p>
             <span class="article-more">Read insight <span aria-hidden="true">→</span></span>
@@ -532,7 +542,7 @@ function service(k) {
             item => `<article class="service-card">
               <h3>${item.name}</h3>
               <p>${item.summary}. Built with clean architecture, responsive performance and dependable long-term support.</p>
-              <a class="pill" href="#/contact?service=${encodeURIComponent(item.name)}">ENQUIRE NOW</a>
+              <a class="pill" href="#/contact?service=${encodeURIComponent(item.name)}">Enquire now</a>
             </article>`
           )
           .join('')}
@@ -541,9 +551,9 @@ function service(k) {
     <section class="wrap">
       <h2>A clear path from idea to launch.</h2>
       <div class="steps">
-        <article><small>DISCOVER</small><h3>Understand the real challenge.</h3><p>Align on your audience, business workflows, requirements and priorities.</p></article>
-        <article><small>BUILD</small><h3>Develop, test, refine.</h3><p>Deliver working milestones with regular reviews and practical iteration.</p></article>
-        <article><small>SUPPORT</small><h3>Launch and maintain with confidence.</h3><p>Deploy on secure cloud infrastructure with ongoing technical assistance.</p></article>
+        <article><small>Discover</small><h3>Understand the real challenge.</h3><p>Align on your audience, business workflows, requirements and priorities.</p></article>
+        <article><small>Build</small><h3>Develop, test, refine.</h3><p>Deliver working milestones with regular reviews and practical iteration.</p></article>
+        <article><small>Support</small><h3>Launch and maintain with confidence.</h3><p>Deploy on secure cloud infrastructure with ongoing technical assistance.</p></article>
       </div>
     </section>
     ${faq()}
@@ -612,7 +622,7 @@ function project(id) {
         <article><h3>Experience</h3><p>Focused pathways that make the next action easy to understand.</p></article>
         <article><h3>Scope</h3><p>Illustrative concept preview — placeholder until commissioned case studies are added.</p></article>
       </div>
-      <a class="pill" href="#/projects">ALL CONCEPT PROJECTS</a>
+      <a class="pill" href="#/projects">All concept projects</a>
     </section>
     ${cta()}`
   );
@@ -633,17 +643,17 @@ function contact(planner = false) {
     `<section class="wrap" style="padding-top:0">
       <div class="contact-cards">
         <article class="office-card">
-          <small>CALL US</small>
+          <small>Call us</small>
           <h3>Direct Phone Lines</h3>
           <p><a href="tel:+918957717540">${company.phones[0]}</a><br><a href="tel:+916394633848">${company.phones[1]}</a></p>
         </article>
         <article class="office-card">
-          <small>EMAIL US</small>
+          <small>Email us</small>
           <h3>Project Enquiries</h3>
           <p><a href="mailto:${company.email}">${company.email}</a><br><span>${company.tagline}</span></p>
         </article>
         <article class="office-card">
-          <small>LUCKNOW OFFICES (EST. ${company.founded})</small>
+          <small>Lucknow offices, est. ${company.founded}</small>
           <h3>3 Convenient Locations</h3>
           <p>1. Vikas Nagar, Sec-1, 226022<br>2. Jankipuram<br>3. Near Tehdi Puliya, Behind Ram Dharam Kata</p>
         </article>
@@ -673,8 +683,8 @@ function contact(planner = false) {
           <label class="full">Tell us about the project<textarea name="description" required minlength="15" placeholder="What are you building? Who is it for? What should it achieve?"></textarea></label>
         </div>
         <div class="form-actions">
-          <button type="submit" data-action="email">SEND ENQUIRY VIA EMAIL</button>
-          <button type="submit" data-action="download" class="secondary-btn">DOWNLOAD BRIEF (.TXT)</button>
+          <button type="submit" data-action="email">Send enquiry by email</button>
+          <button type="submit" data-action="download" class="secondary-btn">Download brief (.txt)</button>
         </div>
         <p id="form-status" role="status"></p>
       </form>
@@ -701,7 +711,7 @@ function insights(id) {
         <p>Use clear structure, familiar language and responsive performance. Visitors and team members should immediately know where they are, what they can do and what happens next.</p>
         <h2>Build on a scalable foundation.</h2>
         <p>Review performance across devices, listen to real feedback and evolve as your business grows. Reliable engineering and ongoing support turn a launch into lasting value.</p>
-        <a class="pill" href="#/insights">ALL INSIGHTS</a>
+        <a class="pill" href="#/insights">All insights</a>
       </article>`
     );
   }
@@ -709,14 +719,14 @@ function insights(id) {
     head('Ideas worth exploring', 'A little perspective.<br>A lot of possibility.') +
     `<section class="wrap steps">
       ${articles
-        .map(a => `<a class="service-card" href="#/insights/${a[0]}"><small>${a[0]}</small><h3>${a[1]}</h3><p>${a[2]}</p></a>`)
+        .map(a => `<a class="service-card" href="#/insights/${a[0]}"><small>${a[0][0].toUpperCase()+a[0].slice(1)}</small><h3>${a[1]}</h3><p>${a[2]}</p></a>`)
         .join('')}
     </section>`
   );
 }
 
 function notFound() {
-  return head('Page not found', 'Let’s get you back on track.') + '<section class="wrap"><a class="pill" href="#/">BACK TO HOME</a></section>';
+  return head('Error 404', 'We couldn’t find that page.', 'The link may be old or mistyped. Head back to the home page, or tell us what you were looking for.') + `<section class="wrap not-found"><div class="hero-cta"><a class="pill solid" href="#/">Back to home</a><a class="pill" href="#/contact">Contact us</a></div></section>`;
 }
 
 function render() {
@@ -736,7 +746,7 @@ function render() {
       ) +
       `<section class="wrap surface">
         <div class="intro">
-          <img src="/assets/crystal.png" alt="Faceted glass crystal" style="width:180px;max-width:100%">
+          <img src="/assets/crystal.avif" alt="Faceted glass crystal" style="width:180px;max-width:100%">
           <p>Operating across <em>three offices in Lucknow</em> since ${company.founded}, we partner with growing businesses to build dependable software, scalable cloud systems and high-impact digital campaigns.</p>
         </div>
       </section>
@@ -833,6 +843,7 @@ const ICONS = {
 };
 
 function syncMenuIcon(open) {
+  document.body.classList.toggle('menu-open', open);
   $('#menu').innerHTML = open ? ICONS.close : ICONS.menu;
   $('#menu').setAttribute('aria-expanded', String(open));
   $('#menu').setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
@@ -939,5 +950,14 @@ document.addEventListener('click', e => {
 });
 
 $('#year').textContent = new Date().getFullYear();
+
+const headerEl = document.querySelector('header');
+const quickbar = $('#quickbar');
+const onScrollUi = () => {
+  headerEl.classList.toggle('scrolled', window.scrollY > 24);
+  quickbar.classList.toggle('show', window.scrollY > 480);
+};
+window.addEventListener('scroll', onScrollUi, { passive: true });
+onScrollUi();
 window.addEventListener('hashchange', render);
 render();

@@ -20,12 +20,12 @@
     }))).then(list=>list.filter(Boolean));
     return cachedHandPromise;
   }
-  function init(){
+  function init(skipRoute){
     dispose();const cleanup=[], timers=[], frames=new Set();let dead=false;const enabled=!reduce.matches&&!paused;
     const on=(el,event,fn,opts)=>{el.addEventListener(event,fn,opts);cleanup.push(()=>el.removeEventListener(event,fn,opts))};
     const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id)};
     const frame=fn=>{const id=requestAnimationFrame(t=>{frames.delete(id);if(!dead)fn(t)});frames.add(id);return id};
-    main.classList.remove('route-enter');if(enabled){void main.offsetWidth;main.classList.add('route-enter')}
+    if(skipRoute!==true){main.classList.remove('route-enter');if(enabled){void main.offsetWidth;main.classList.add('route-enter')}}
     const hero=main.querySelector('.hero');
     // Split individual words without breaking inline emphasis or explicit line breaks.
     const headings=[...main.querySelectorAll('h1,h2')];
@@ -95,8 +95,8 @@
       on(hero,'pointermove',e=>{if(!fine.matches||!enabled)return;const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;run()},{passive:true});on(hero,'pointerleave',()=>{tx=ty=0},{passive:true});const visibility=new IntersectionObserver(es=>{active=es[0].isIntersecting;run()});visibility.observe(hero);cleanup.push(()=>visibility.disconnect());on(document,'visibilitychange',run);const ro=new ResizeObserver(resize);ro.observe(hero);cleanup.push(()=>{ro.disconnect();image.style.transform=''});const themeObserver=new MutationObserver(()=>paint(performance.now()));themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});cleanup.push(()=>themeObserver.disconnect());resize();run();
     }
     // One preview follows the pointer over service links, like the reference.
-    if(enabled&&fine.matches){const peek=document.createElement('div');peek.className='service-peek';peek.setAttribute('aria-hidden','true');const image=document.createElement('img');image.alt='';image.src='/assets/Software-development.png';peek.append(image);document.body.append(peek);const cursor=document.createElement('div');cursor.className='project-cursor';cursor.setAttribute('aria-hidden','true');cursor.innerHTML='VIEW<br>CONCEPT';document.body.append(cursor);cleanup.push(()=>{peek.remove();cursor.remove()});let target=null,px=0,py=0,cx=0,cy=0,followId=0;
-      const previews=['Software-development.png','Web-development.png','ui-ux-service-img.png','CMS-development.png','Landing-page-design.png','web-design-img.png','Branding.png','Mobile-app-design.png','Mobile-development.png','Software-development.png'];
+    if(enabled&&fine.matches){const peek=document.createElement('div');peek.className='service-peek';peek.setAttribute('aria-hidden','true');const image=document.createElement('img');image.alt='';image.src='/assets/Software-development.avif';peek.append(image);document.body.append(peek);const cursor=document.createElement('div');cursor.className='project-cursor';cursor.setAttribute('aria-hidden','true');cursor.innerHTML='View<br>concept';document.body.append(cursor);cleanup.push(()=>{peek.remove();cursor.remove()});let target=null,px=0,py=0,cx=0,cy=0,followId=0;
+      const previews=['Software-development.avif','Web-development.avif','ui-ux-service-img.avif','CMS-development.avif','Landing-page-design.avif','web-design-img.avif','Branding.avif','Mobile-app-design.avif','Mobile-development.avif','Software-development.avif'];
       function follow(){followId=0;cx+=(px-cx)*.2;cy+=(py-cy)*.2;peek.style.transform=`translate3d(${Math.max(8,Math.min(innerWidth-248,cx-120))}px,${Math.max(8,Math.min(innerHeight-188,cy-105))}px,0)`;cursor.style.transform=`translate3d(${cx-48}px,${cy-48}px,0)`;if(target&&(Math.abs(px-cx)+Math.abs(py-cy)>.2))followId=frame(follow)}
       function move(e){px=e.clientX;py=e.clientY;if(!target){cx=px;cy=py}if(!followId)followId=frame(follow)}
       main.querySelectorAll('.service-card .row').forEach((el,i)=>{on(el,'pointerenter',e=>{move(e);target=el;const src='/assets/'+previews[i%previews.length];peek.classList.remove('active');image.onload=()=>{if(target===el)peek.classList.add('active')};image.onerror=()=>peek.classList.remove('active');image.src=src;if(image.complete&&image.naturalWidth)peek.classList.add('active');follow()});on(el,'pointermove',move,{passive:true});on(el,'pointerleave',()=>{target=null;peek.classList.remove('active')})});
@@ -114,6 +114,8 @@
   }
   // Main content is replaced only by the router; descendants are not observed.
   const routeObserver=new MutationObserver(()=>init());routeObserver.observe(main,{childList:true});
+  // The 4.6 MB hand animation loads after the page is idle, then joins the hero.
+  window.addEventListener('sentcorp-hand-ready',()=>{cachedHandPromise=null;init(true)});
   reduce.addEventListener('change',()=>{syncControl();init()});fine.addEventListener('change',init);desktop.addEventListener('change',init);init();
   document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.tabIndex=-1;main.focus();main.scrollIntoView()});
 })();
