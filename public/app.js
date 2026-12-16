@@ -169,7 +169,6 @@ function card(p) {
 
 function officesSection() {
   return `<section class="wrap">
-    <span class="eyebrow">Lucknow presence · Since ${company.founded}</span>
     <h2>Three offices across Lucknow.</h2>
     <div class="office-grid">
       ${company.offices
@@ -187,7 +186,6 @@ function officesSection() {
 
 function cta() {
   return `<section class="cta">
-    <div class="orb" aria-hidden="true"></div>
     <h2>Ready to build with<br>Sentcorp Technology?</h2>
     <p>Call us on <a href="tel:+918957717540">${company.phones[0]}</a> / <a href="tel:+916394633848">${company.phones[1]}</a> or email <a href="mailto:${company.email}">${company.email}</a>.</p>
     <a class="pill" href="#/contact">Let’s talk about your project</a>
@@ -348,7 +346,6 @@ function home() {
   <section class="wrap about-section">
     <div class="about-layout">
       <div class="about-lead">
-        <span class="eyebrow">Sentcorp Technology · Lucknow · Est. ${company.founded}</span>
         <h2>One connected partner from <em>first line of code</em> to lasting growth.</h2>
         <p class="about-copy">We bring custom software development, cloud infrastructure and digital marketing together under one roof—helping businesses launch faster, streamline daily operations and grow online without juggling disconnected vendors.</p>
         <div class="about-actions">
@@ -378,7 +375,6 @@ function home() {
 
   <section class="surface">
     <div class="wrap">
-      <span class="eyebrow">Our Services</span>
       <h2>Ten focused capabilities.<br>One technology partner.</h2>
       <div class="service-grid">
         <article class="service-card">
@@ -416,7 +412,6 @@ function home() {
   <section class="wrap">
     <div class="work-heading">
       <div>
-        <span class="eyebrow">An exploration of possibilities</span>
         <h2>Designed to stand out.</h2>
       </div>
       <a class="pill" href="#/projects">Explore concepts</a>
@@ -427,7 +422,6 @@ function home() {
 
   <section class="surface">
     <div class="wrap">
-      <span class="eyebrow">Our Key Advantages</span>
       <h2>6 reasons businesses<br>partner with Sentcorp.</h2>
       <div class="advantages">
         ${reasons
@@ -444,7 +438,6 @@ function home() {
   </section>
 
   <section class="wrap">
-    <span class="eyebrow">Built to last · Since ${company.founded}</span>
     <h2>Consistent delivery.<br>Built for real growth.</h2>
     <div class="milestone-grid">
       ${milestones
@@ -463,7 +456,6 @@ function home() {
     <div class="wrap">
       <div class="work-heading">
         <div>
-          <span class="eyebrow">Industries &amp; Process</span>
           <h2>Tailored across industries.<br>Clear from day one.</h2>
         </div>
         <a class="pill solid" href="#/planner">Start project planner</a>
@@ -501,7 +493,6 @@ function home() {
   <section class="wrap">
     <div class="work-heading">
       <div>
-        <span class="eyebrow">Related Insights</span>
         <h2>Ideas &amp; practical guides.</h2>
       </div>
       <a class="pill" href="#/insights">All insights</a>
