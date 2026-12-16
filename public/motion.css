@@ -5,3 +5,14 @@
 
 .showcase-stage .project{height:100%;grid-template-rows:minmax(0,1fr)}.showcase-stage .project-art{height:100%;min-height:0}.showcase-stage .project .phone{width:210px;height:340px;transform:rotate(9deg);flex-shrink:0}.showcase-stage .phone h3{font-size:26px;line-height:1.1;margin:12px 0}.showcase-stage .phone p{font-size:14px;margin:10px 0}
 .hand-animation{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}.hand-animation.loaded{opacity:1}.hand-animation canvas{display:block;width:100%!important;height:100%!important;object-fit:contain}
+
+/* Hero intro: the animation plays on its own first, then the copy arrives. */
+.hero-stage{transition:translate 1.7s cubic-bezier(.2,.7,.2,1),scale 1.7s cubic-bezier(.2,.7,.2,1)}
+.hero.motion-ready .hero-stage{animation:stage-in 1.4s ease both}
+@keyframes stage-in{from{opacity:0}to{opacity:1}}
+.hero .eyebrow,.hero .hero-lede,.hero .hero-cta{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.hero .hero-lede{transition-delay:.45s}.hero .hero-cta{transition-delay:.6s}
+.hero.hero-wait .hero-stage{translate:0 -27vh;scale:1.16}
+.hero.hero-wait .eyebrow,.hero.hero-wait .hero-lede,.hero.hero-wait .hero-cta{opacity:0;transform:translateY(26px)}
+.hero.hero-wait h1 .word-mask>span{transform:translateY(115%) rotate(2deg)!important;opacity:0!important}
+@media(prefers-reduced-motion:reduce){.hero.motion-ready .hero-stage{animation:none}}
