@@ -186,6 +186,7 @@ function officesSection() {
 
 function cta() {
   return `<section class="cta">
+    <div class="cta-gem" aria-hidden="true"><div class="gem-tilt"><img src="/assets/crystal.avif" alt="" width="832" height="496" loading="lazy"></div></div>
     <h2>Ready to build with<br>Sentcorp Technology?</h2>
     <p>Call us on <a href="tel:+918957717540">${company.phones[0]}</a> / <a href="tel:+916394633848">${company.phones[1]}</a> or email <a href="mailto:${company.email}">${company.email}</a>.</p>
     <a class="pill" href="#/contact">Let’s talk about your project</a>
