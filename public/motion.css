@@ -12,7 +12,7 @@
 @keyframes stage-in{from{opacity:0}to{opacity:1}}
 .hero .eyebrow,.hero .hero-lede,.hero .hero-cta{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .hero .hero-lede{transition-delay:.45s}.hero .hero-cta{transition-delay:.6s}
-.hero.hero-wait .hero-stage{translate:0 -27vh;scale:1.16}
+.hero.hero-wait .hero-stage{translate:0 12vh;scale:1.45}
 .hero.hero-wait .eyebrow,.hero.hero-wait .hero-lede,.hero.hero-wait .hero-cta{opacity:0;transform:translateY(26px)}
 .hero.hero-wait h1 .word-mask>span{transform:translateY(115%) rotate(2deg)!important;opacity:0!important}
 @media(prefers-reduced-motion:reduce){.hero.motion-ready .hero-stage{animation:none}}

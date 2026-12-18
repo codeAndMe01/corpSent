@@ -312,16 +312,10 @@ function home() {
 
   return `<section class="hero">
     <div class="hero-inner">
-      <div class="hero-copy">
-        <span class="eyebrow">Sentcorp Technology · Lucknow · Since ${company.founded}</span>
-        <h1>Software, web &amp; digital growth engineered for your business.</h1>
-        <p class="hero-lede">Custom software, cloud infrastructure and digital marketing from one connected team, so your business launches faster and grows without juggling vendors.</p>
-        <div class="hero-cta">
-          <a class="pill solid" href="#/planner">Plan your project</a>
-          <a class="pill" href="#/services/software">Explore services</a>
-        </div>
-      </div>
       <img class="hero-art" src="/assets/home-hero-hand.avif" width="1824" height="930" fetchpriority="high" alt="An illuminated hand holding a glowing sphere">
+      <div class="hero-copy">
+        <h1>Software, web &amp; digital growth engineered for your business.</h1>
+      </div>
     </div>
     <div class="teams">
       ${Object.entries(services)
@@ -341,6 +335,15 @@ function home() {
           </a>`
         )
         .join('')}
+    </div>
+  </section>
+
+  <section class="hero-sub">
+    <span class="eyebrow">Sentcorp Technology · Lucknow · Since ${company.founded}</span>
+    <p class="hero-lede">Custom software, cloud infrastructure and digital marketing from one connected team, so your business launches faster and grows without juggling vendors.</p>
+    <div class="hero-cta">
+      <a class="pill solid" href="#/planner">Plan your project</a>
+      <a class="pill" href="#/services/software">Explore services</a>
     </div>
   </section>
 
