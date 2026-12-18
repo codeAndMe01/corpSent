@@ -90,7 +90,7 @@ h3{font-size:24px;line-height:1.2;letter-spacing:-.02em}
 .hero h1{font-size:clamp(36px,4.7vw + 4px,100px);line-height:1.02;letter-spacing:-.05em;font-weight:600;margin:0;text-wrap:balance}
 .hero-lede{font-size:clamp(17px,.5vw + 14px,21px);line-height:1.55;max-width:36em;margin:0 auto 36px;color:var(--muted)}
 .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.hero-stage{position:relative;width:min(660px,92vw);aspect-ratio:1824/930;margin:0 0 -2vh;display:block}
+.hero-stage{position:relative;width:min(660px,92vw);aspect-ratio:1824/930;margin:0 0 clamp(20px,4.5vh,48px);display:block}
 .teams{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:1360px;margin:0 auto;position:relative;z-index:1}
 .team{display:flex;align-items:center;gap:20px;padding:30px 28px 34px;position:relative;transition:background .25s}
 .team:not(:last-child):after{content:'';position:absolute;right:0;top:50%;height:64px;width:1px;transform:translateY(-50%);background:var(--line-strong)}

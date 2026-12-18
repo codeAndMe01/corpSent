@@ -42,7 +42,8 @@
         const holder=document.createElement('div');holder.className='hand-animation';holder.setAttribute('aria-hidden','true');
         const hCanvas=document.createElement('canvas');holder.append(hCanvas);stage.append(holder);
         const hCtx=hCanvas.getContext('2d');
-        let seq=[],idx=0,dir=1,handVisible=true,lastDraw=0,handRaf=0;
+        let seq=[],idx=0,dir=1,handVisible=true,lastDraw=0,handRaf=0,ptX=null,ptT=0,fidx=0,lastFi=-1;
+        if(fine.matches)on(window,'pointermove',e=>{ptX=Math.min(1,Math.max(0,e.clientX/innerWidth));ptT=performance.now()},{passive:true});
         const stepMs=1000/24;
         const sizeCanvas=()=>{
           const r=holder.getBoundingClientRect();
@@ -66,6 +67,14 @@
         const loopHand=t=>{
           handRaf=0;
           if(dead||!enabled||!handVisible||document.hidden||!seq.length)return;
+          if(ptX!==null&&t-ptT<2200){
+            fidx+=(ptX*(seq.length-1)-fidx)*.16;
+            const fi=Math.round(fidx);
+            if(fi!==lastFi){drawFrame(fi);lastFi=fi}
+            idx=fi;lastDraw=0;
+            handRaf=frame(loopHand);return;
+          }
+          fidx=idx;
           if(!lastDraw||t-lastDraw>=stepMs){
             drawFrame(idx);
             lastDraw=t;
