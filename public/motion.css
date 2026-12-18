@@ -6,3 +6,19 @@
 .showcase-stage .project{height:100%;grid-template-rows:minmax(0,1fr)}.showcase-stage .project-art{height:100%;min-height:0}.showcase-stage .project .phone{width:210px;height:340px;transform:rotate(9deg);flex-shrink:0}.showcase-stage .phone h3{font-size:26px;line-height:1.1;margin:12px 0}.showcase-stage .phone p{font-size:14px;margin:10px 0}
 .hand-animation{position:absolute;bottom:15px;width:min(740px,95vw);height:340px;pointer-events:none;opacity:0}.hand-animation.loaded{opacity:1}.hand-animation canvas{display:block;width:100%!important;height:100%!important;object-fit:contain}@media(max-width:760px){.hand-animation{width:125%;height:250px;bottom:0}}
 .hand-animation{width:min(600px,90vw);height:250px;bottom:10px}@media(max-width:760px){.hand-animation{width:100%;height:195px;bottom:5px}}
+
+/* Keep the hand and poster on the same moving plane. */
+.hero-stage{transform-style:preserve-3d;pointer-events:none}
+.hand-animation{height:min(260px,100%);bottom:0}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.motion-paused) .hand-animation.loaded{animation:hand-arrival .55s cubic-bezier(.2,.7,.2,1)}
+  body:not(.motion-paused) .advantages article img{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+  body:not(.motion-paused) .advantages article:hover img{transform:translateY(-5px) rotate(8deg)}
+  .showcase-stage .project-info{transition:opacity .25s,translate .45s}
+  .showcase-stage .project:not(.active) .project-info{opacity:0;translate:0 20px}
+}
+@keyframes hand-arrival{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
+@media(max-width:760px){.hand-animation{height:190px;bottom:5px}}
+.team-body>.team-title-row{display:flex}
+.team-body>span{display:block}
+@media(max-width:400px){.team-title-row strong{white-space:normal}}
