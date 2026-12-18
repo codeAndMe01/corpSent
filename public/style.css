@@ -394,8 +394,8 @@ html[data-theme=light] .brand-rule{background:#1b66ff}
 .teams .team{position:relative}
 .cta-gem{position:relative;width:min(340px,70vw);margin:0 auto -12px;pointer-events:none}.gem-tilt{perspective:900px}
 .cta-gem:before{content:'';position:absolute;inset:8% 6% -4%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-solid) 55%,transparent),transparent);filter:blur(30px);opacity:.7}
-.cta-gem img{position:relative;display:block;width:100%;height:auto;transform-style:preserve-3d;animation:gem-spin 11s linear infinite,gem-float 5s ease-in-out infinite;filter:drop-shadow(0 24px 40px #1d3bff55)}
-@keyframes gem-spin{to{rotate:y 360deg}}
+.cta-gem img{position:relative;display:block;width:100%;height:auto;transform-style:preserve-3d;animation:gem-sway 9s ease-in-out infinite,gem-float 5s ease-in-out infinite;filter:drop-shadow(0 24px 40px #1d3bff55)}
+@keyframes gem-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
 @keyframes gem-float{50%{translate:0 -12px}}
 .gem-tilt{transform:rotateX(var(--gy,0deg)) rotateY(var(--gx,0deg));transition:transform .25s ease-out}
 .od{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:top;position:relative}
