@@ -433,3 +433,6 @@ body.motion-paused .cta-gem img{animation:none}
 .hero-sub .hero-lede{margin:22px auto 32px}
 @media(max-width:860px){.hero{min-height:0}.hero-inner{padding:12px 0 8px}.teams .team{padding:22px 20px}.team-launch{right:16px!important}.hero-sub{padding-top:56px}}
 @media(max-width:860px){.team:not(:last-child):after{display:none}.teams .team+.team{border-top:1px solid var(--line)}}
+
+/* Hide the host-injected badge iframe */
+#nl-badge-frame{display:none!important}
