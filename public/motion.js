@@ -11,13 +11,8 @@
     if(cachedHandPromise)return cachedHandPromise;
     const raw=(window.SENTCORP_HAND&&window.SENTCORP_HAND.assets)||[];
     const sources=raw.filter(a=>a&&typeof a.p==='string'&&a.p.startsWith('data:')).slice(0,62).map(a=>a.p);
-    cachedHandPromise=Promise.all(sources.map(src=>new Promise(resolve=>{
-      const img=new Image();
-      img.decoding='async';
-      img.onload=()=>{if(img.decode){img.decode().catch(()=>{}).finally(()=>resolve(img))}else resolve(img)};
-      img.onerror=()=>resolve(null);
-      img.src=src;
-    }))).then(list=>list.filter(Boolean));
+    const load=src=>new Promise(resolve=>{const img=new Image();img.decoding='async';img.onload=()=>{if(img.decode)img.decode().catch(()=>{}).finally(()=>resolve(img));else resolve(img)};img.onerror=()=>resolve(null);img.src=src});
+    cachedHandPromise=(async()=>{const out=[];for(let i=0;i<sources.length;i+=4){out.push(...await Promise.all(sources.slice(i,i+4).map(load)));await new Promise(r=>setTimeout(r,16))}return out.filter(Boolean)})();
     return cachedHandPromise;
   }
   function init(skipRoute){
@@ -45,24 +40,36 @@
         let seq=[],idx=0,dir=1,handVisible=true,lastDraw=0,handRaf=0,ptX=null,ptT=0,fidx=0,lastFi=-1;
         if(fine.matches)on(window,'pointermove',e=>{ptX=Math.min(1,Math.max(0,e.clientX/innerWidth));ptT=performance.now()},{passive:true});
         const stepMs=1000/24;
-        const sizeCanvas=()=>{
+        let cw=1,chh=1,dprH=1,bmps=[],bmpGen=0;
+        const measure=()=>{
           const r=holder.getBoundingClientRect();
-          const w=Math.max(1,Math.round(r.width));
-          const h=Math.max(1,Math.round(r.height));
-          const dpr=Math.min(devicePixelRatio||1,2);
-          if(hCanvas.width!==Math.round(w*dpr)||hCanvas.height!==Math.round(h*dpr)){
-            hCanvas.width=Math.round(w*dpr);hCanvas.height=Math.round(h*dpr);
-          }
-          hCtx.setTransform(dpr,0,0,dpr,0,0);
-          return {w,h};
+          cw=Math.max(1,Math.round(r.width));chh=Math.max(1,Math.round(r.height));
+          dprH=Math.min(devicePixelRatio||1,1.5);
+          const W=Math.round(cw*dprH),H=Math.round(chh*dprH);
+          if(hCanvas.width!==W||hCanvas.height!==H){hCanvas.width=W;hCanvas.height=H}
+          hCtx.setTransform(dprH,0,0,dprH,0,0);
+          buildBitmaps();
+        };
+        // Frames are scaled once to the canvas size so every redraw is a cheap 1:1 blit.
+        const buildBitmaps=()=>{
+          bmps=[];const gen=++bmpGen;if(!seq.length||!window.createImageBitmap)return;
+          const s0=seq[0],sc=Math.min(cw/s0.naturalWidth,chh/s0.naturalHeight),dw=Math.round(s0.naturalWidth*sc),dh=Math.round(s0.naturalHeight*sc);
+          let i=0;
+          const step=async()=>{
+            if(gen!==bmpGen||dead)return;
+            for(let n=0;n<4&&i<seq.length;n++,i++){
+              try{const bm=await createImageBitmap(seq[i],{resizeWidth:Math.round(dw*dprH),resizeHeight:Math.round(dh*dprH),resizeQuality:'high'});if(gen!==bmpGen){bm.close&&bm.close();return}bmps[i]={bm,dw,dh}}catch(e){return}
+            }
+            if(i<seq.length)setTimeout(step,0);
+          };
+          step();
         };
         const drawFrame=i=>{
           const bmp=seq[i];if(!bmp||!bmp.naturalWidth)return;
-          const {w,h}=sizeCanvas();
-          const scale=Math.min(w/bmp.naturalWidth,h/bmp.naturalHeight);
-          const dw=bmp.naturalWidth*scale,dh=bmp.naturalHeight*scale;
-          hCtx.clearRect(0,0,w,h);
-          hCtx.drawImage(bmp,(w-dw)/2,(h-dh)/2,dw,dh);
+          hCtx.clearRect(0,0,cw,chh);
+          const b=bmps[i];
+          if(b)hCtx.drawImage(b.bm,(cw-b.dw)/2,(chh-b.dh)/2,b.dw,b.dh);
+          else{const sc=Math.min(cw/bmp.naturalWidth,chh/bmp.naturalHeight),dw=bmp.naturalWidth*sc,dh=bmp.naturalHeight*sc;hCtx.drawImage(bmp,(cw-dw)/2,(chh-dh)/2,dw,dh)}
         };
         const loopHand=t=>{
           handRaf=0;
@@ -88,6 +95,7 @@
         loadHandFrames().then(list=>{
           if(dead||!list.length)return;
           seq=list;
+          measure();
           drawFrame(0);
           holder.classList.add('loaded');
           image.style.opacity='0';
@@ -95,15 +103,15 @@
         });
         const handObserver=new IntersectionObserver(entries=>{handVisible=entries[0].isIntersecting;resumeHand()});
         handObserver.observe(hero);
-        const handResize=new ResizeObserver(()=>{if(seq.length)drawFrame(idx)});
+        let rsT=0;const handResize=new ResizeObserver(()=>{if(!seq.length)return;clearTimeout(rsT);rsT=setTimeout(()=>{measure();drawFrame(idx)},120)});
         handResize.observe(holder);
         on(document,'visibilitychange',resumeHand);
-        cleanup.push(()=>{handObserver.disconnect();handResize.disconnect();holder.remove();image.style.opacity=''});
+        cleanup.push(()=>{bmpGen++;handObserver.disconnect();handResize.disconnect();holder.remove();image.style.opacity=''});
       }
       const canvas=document.createElement('canvas');canvas.className='starfield';canvas.setAttribute('aria-hidden','true');hero.prepend(canvas);cleanup.push(()=>canvas.remove());const ctx=canvas.getContext('2d');let width=0,height=0,stars=[],x=0,y=0,tx=0,ty=0,active=true,raf=0,last=0;const start=performance.now();
       function resize(){const r=hero.getBoundingClientRect();width=r.width;height=r.height;const dpr=Math.min(devicePixelRatio,1.5);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);let seed=71;const random=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};stars=Array.from({length:Math.round(width*height/6500)},()=>({x:random()*width,y:random()*height,r:.3+random()**3*1.7,phase:random()*6.28,depth:.2+random()*.8}));paint(performance.now());}
       function paint(t){ctx.clearRect(0,0,width,height);const light=document.documentElement.dataset.theme==='light';stars.forEach(s=>{const sx=s.x+x*s.depth*12,sy=s.y+y*s.depth*9;const dist=Math.hypot(sx-(tx+1)*width/2,sy-(ty+1)*height/2),glow=enabled&&fine.matches?Math.max(0,1-dist/100):0;const twinkle=enabled?.55+Math.sin(t*.0007+s.phase)*.25:.55;ctx.fillStyle=light?`rgba(65,77,143,${.15+glow*.6})`:`rgba(190,205,255,${Math.min(1,twinkle+glow*.5)})`;ctx.beginPath();ctx.arc(sx,sy,s.r+glow*1.3,0,Math.PI*2);ctx.fill();if(glow>.55){ctx.strokeStyle=light?'#727cca':'#cdd9ff';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(sx-6*glow,sy);ctx.lineTo(sx+6*glow,sy);ctx.moveTo(sx,sy-6*glow);ctx.lineTo(sx,sy+6*glow);ctx.stroke()}})}
-      function tick(t){raf=0;if(!active||document.hidden||!enabled)return;if(t-last>32){x+=(tx-x)*.075;y+=(ty-y)*.075;const bob=Math.sin((t-start)*.00075)*5;stage.style.transform='none';paint(t);last=t}raf=frame(tick)}
+      function tick(t){raf=0;if(!active||document.hidden||!enabled)return;if(t-last>40){x+=(tx-x)*.075;y+=(ty-y)*.075;const bob=Math.sin((t-start)*.00075)*5;stage.style.transform='none';paint(t);last=t}raf=frame(tick)}
       function run(){if(!raf&&active&&!document.hidden&&enabled)raf=frame(tick)}
       on(hero,'pointermove',e=>{if(!fine.matches||!enabled)return;const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;run()},{passive:true});on(hero,'pointerleave',()=>{tx=ty=0},{passive:true});const visibility=new IntersectionObserver(es=>{active=es[0].isIntersecting;run()});visibility.observe(hero);cleanup.push(()=>visibility.disconnect());on(document,'visibilitychange',run);const ro=new ResizeObserver(resize);ro.observe(hero);cleanup.push(()=>{ro.disconnect();stage.style.transform=''});const themeObserver=new MutationObserver(()=>paint(performance.now()));themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});cleanup.push(()=>themeObserver.disconnect());resize();run();
     }
